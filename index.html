@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>I'm Sorry, Racho 🤎</title>
+<style>
+  :root{
+    --milk:#fff6ef;
+    --mocha:#c08457;
+    --mocha-dark:#9c6a44;
+    --pink:#ffb3c6;
+    --pink-deep:#ff7aa2;
+    --cream:#fff0e6;
+    --text:#5b4636;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html,body{height:100%;}
+
+  body{
+    font-family:'Segoe UI', 'Comic Sans MS', system-ui, sans-serif;
+    background:linear-gradient(160deg,#ffe6ef 0%, #fff6ef 45%, #ffe9d6 100%);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:30px 18px 80px;
+    position:relative;
+  }
+
+  /* floating hearts */
+  .heart{
+    position:fixed;
+    bottom:-40px;
+    font-size:22px;
+    animation:floatUp linear infinite;
+    z-index:0;
+    opacity:.8;
+    pointer-events:none;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg); opacity:0;}
+    10%{opacity:.85;}
+    100%{transform:translateY(-110vh) rotate(360deg); opacity:0;}
+  }
+
+  .card{
+    position:relative;
+    z-index:1;
+    background:rgba(255,255,255,.78);
+    backdrop-filter:blur(6px);
+    border-radius:32px;
+    box-shadow:0 18px 45px rgba(192,132,87,.25);
+    padding:38px 30px 44px;
+    max-width:620px;
+    width:100%;
+    text-align:center;
+    border:3px solid #fff;
+    animation:pop .7s ease both;
+  }
+  @keyframes pop{
+    0%{transform:scale(.8) translateY(20px); opacity:0;}
+    100%{transform:scale(1) translateY(0); opacity:1;}
+  }
+
+  h1{
+    font-size:clamp(28px,6vw,42px);
+    color:var(--pink-deep);
+    margin-bottom:6px;
+    letter-spacing:.5px;
+  }
+  .sub{
+    font-size:15px;
+    color:var(--mocha-dark);
+    margin-bottom:22px;
+  }
+
+  /* bears */
+  .bears{
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    gap:6px;
+    margin:8px 0 18px;
+  }
+  .bear-wrap{ animation:sway 3.4s ease-in-out infinite; }
+  .bear-wrap.delay{ animation-delay:.5s; }
+  @keyframes sway{
+    0%,100%{transform:translateY(0) rotate(-2deg);}
+    50%{transform:translateY(-8px) rotate(2deg);}
+  }
+  svg{display:block;}
+
+  .message{
+    font-size:clamp(15px,3.6vw,18px);
+    line-height:1.7;
+    color:var(--text);
+    margin:6px auto 10px;
+    max-width:500px;
+  }
+  .message b{color:var(--pink-deep);}
+
+  .reasons{
+    list-style:none;
+    margin:18px auto;
+    max-width:440px;
+    text-align:left;
+  }
+  .reasons li{
+    background:var(--cream);
+    border-radius:16px;
+    padding:11px 16px;
+    margin:9px 0;
+    font-size:14.5px;
+    box-shadow:0 4px 12px rgba(192,132,87,.12);
+    opacity:0;
+    transform:translateX(-12px);
+    animation:slideIn .5s ease forwards;
+  }
+  .reasons li:nth-child(1){animation-delay:.3s;}
+  .reasons li:nth-child(2){animation-delay:.6s;}
+  .reasons li:nth-child(3){animation-delay:.9s;}
+  .reasons li:nth-child(4){animation-delay:1.2s;}
+  @keyframes slideIn{to{opacity:1; transform:translateX(0);}}
+
+  .btns{
+    margin-top:24px;
+    display:flex;
+    gap:16px;
+    justify-content:center;
+    flex-wrap:wrap;
+    position:relative;
+    min-height:60px;
+  }
+  button{
+    font-family:inherit;
+    font-size:17px;
+    font-weight:700;
+    border:none;
+    border-radius:50px;
+    padding:14px 30px;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .2s ease;
+  }
+  .yes{
+    background:linear-gradient(135deg,var(--pink),var(--pink-deep));
+    color:#fff;
+    box-shadow:0 8px 20px rgba(255,122,162,.45);
+  }
+  .yes:hover{transform:translateY(-3px) scale(1.05); box-shadow:0 12px 26px rgba(255,122,162,.6);}
+  .no{
+    background:#fff;
+    color:var(--mocha-dark);
+    border:2px solid var(--mocha);
+    position:relative;
+  }
+
+  .final{
+    display:none;
+    margin-top:26px;
+    animation:pop .6s ease both;
+  }
+  .final h2{color:var(--pink-deep); font-size:26px; margin-bottom:8px;}
+  .final p{font-size:16px; line-height:1.6;}
+
+  .footer{
+    margin-top:22px;
+    font-size:12.5px;
+    color:var(--mocha-dark);
+    opacity:.8;
+  }
+
+  .music-toggle{
+    position:fixed;
+    top:16px; right:16px;
+    z-index:5;
+    background:#fff;
+    border:2px solid var(--pink);
+    border-radius:50px;
+    padding:8px 14px;
+    font-size:13px;
+    color:var(--pink-deep);
+    box-shadow:0 6px 16px rgba(255,122,162,.3);
+  }
+</style>
+</head>
+<body>
+
+<button class="music-toggle" id="musicBtn" onclick="toggleMusic()">🎵 play music</button>
+
+<div class="card">
+  <h1>I'm really sorry, Racho 🥺</h1>
+  <p class="sub">a tiny website, with my whole heart in it</p>
+
+  <div class="bears">
+    <!-- Mocha (brown bear) -->
+    <div class="bear-wrap">
+      <svg width="120" height="135" viewBox="0 0 120 135" aria-label="Mocha the brown bear">
+        <ellipse cx="60" cy="128" rx="34" ry="6" fill="#e8c9b0" opacity=".5"/>
+        <!-- ears -->
+        <circle cx="32" cy="34" r="15" fill="#c08457"/>
+        <circle cx="88" cy="34" r="15" fill="#c08457"/>
+        <circle cx="32" cy="34" r="8" fill="#9c6a44"/>
+        <circle cx="88" cy="34" r="8" fill="#9c6a44"/>
+        <!-- body -->
+        <ellipse cx="60" cy="100" rx="34" ry="30" fill="#c08457"/>
+        <!-- head -->
+        <circle cx="60" cy="55" r="38" fill="#c08457"/>
+        <!-- snout -->
+        <ellipse cx="60" cy="66" rx="20" ry="15" fill="#f3ddc7"/>
+        <!-- eyes -->
+        <circle cx="47" cy="50" r="4.5" fill="#3b2a1d"/>
+        <circle cx="73" cy="50" r="4.5" fill="#3b2a1d"/>
+        <circle cx="48.5" cy="48.5" r="1.5" fill="#fff"/>
+        <circle cx="74.5" cy="48.5" r="1.5" fill="#fff"/>
+        <!-- nose + mouth -->
+        <ellipse cx="60" cy="61" rx="5" ry="3.5" fill="#3b2a1d"/>
+        <path d="M60 64 q-6 7 -11 3" stroke="#3b2a1d" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M60 64 q6 7 11 3" stroke="#3b2a1d" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- blush -->
+        <circle cx="38" cy="60" r="6" fill="#ff9bb3" opacity=".55"/>
+        <circle cx="82" cy="60" r="6" fill="#ff9bb3" opacity=".55"/>
+        <!-- little arm reaching out -->
+        <ellipse cx="92" cy="98" rx="9" ry="13" fill="#9c6a44" transform="rotate(25 92 98)"/>
+      </svg>
+    </div>
+
+    <!-- heart between them -->
+    <div style="font-size:30px; padding-bottom:40px;" class="bear-wrap delay">💗</div>
+
+    <!-- Milk (white bear) -->
+    <div class="bear-wrap delay">
+      <svg width="120" height="135" viewBox="0 0 120 135" aria-label="Milk the white bear">
+        <ellipse cx="60" cy="128" rx="34" ry="6" fill="#e8d9cf" opacity=".5"/>
+        <circle cx="32" cy="34" r="15" fill="#fff"/>
+        <circle cx="88" cy="34" r="15" fill="#fff"/>
+        <circle cx="32" cy="34" r="8" fill="#ffe3ec"/>
+        <circle cx="88" cy="34" r="8" fill="#ffe3ec"/>
+        <ellipse cx="60" cy="100" rx="34" ry="30" fill="#fff"/>
+        <circle cx="60" cy="55" r="38" fill="#fff"/>
+        <ellipse cx="60" cy="66" rx="20" ry="15" fill="#fff0f3"/>
+        <!-- teary cute eyes -->
+        <circle cx="47" cy="50" r="5" fill="#3b2a1d"/>
+        <circle cx="73" cy="50" r="5" fill="#3b2a1d"/>
+        <circle cx="48.5" cy="48" r="1.7" fill="#fff"/>
+        <circle cx="74.5" cy="48" r="1.7" fill="#fff"/>
+        <ellipse cx="46" cy="58" rx="2" ry="3.5" fill="#9bd4ff" opacity=".85"/>
+        <ellipse cx="60" cy="61" rx="5" ry="3.5" fill="#c98ca0"/>
+        <path d="M52 70 q8 6 16 0" stroke="#c98ca0" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="38" cy="60" r="6" fill="#ffb3c6" opacity=".6"/>
+        <circle cx="82" cy="60" r="6" fill="#ffb3c6" opacity=".6"/>
+        <!-- arm reaching back toward Mocha -->
+        <ellipse cx="28" cy="98" rx="9" ry="13" fill="#f3e3e8" transform="rotate(-25 28 98)"/>
+      </svg>
+    </div>
+  </div>
+
+  <p class="message">
+    Hey Racho… I went a little too far with the teasing, and I'm sorry. 🫶
+    I never want my words to make you feel anything less than <b>completely adored</b>.
+    You deserve all my soft, mushy, ridiculous love — not the roast.
+  </p>
+
+  <ul class="reasons">
+    <li>🍼 I promise to keep the roasting gentle and the cuddles strong.</li>
+    <li>🤎 You mean more to me than any joke ever could.</li>
+    <li>🌸 I love your smile too much to be the reason it fades.</li>
+    <li>💌 I'll spend today (and many more) making it up to you.</li>
+  </ul>
+
+  <p class="message">So… will you forgive your silly bear? 🐻</p>
+
+  <div class="btns" id="btns">
+    <button class="yes" onclick="forgive()">Yes, I forgive you 💕</button>
+    <button class="no" id="noBtn"
+      onmouseover="runAway()" onclick="runAway()">No 😤</button>
+  </div>
+
+  <div class="final" id="final">
+    <h2>Yaaay! Thank you, Racho 🥹💗</h2>
+    <p>You just made the happiest bear in the world.<br>
+    Now come here for the biggest hug. 🐻🤗🐻</p>
+  </div>
+
+  <p class="footer">made with way too much love &amp; a guilty conscience · for Racho only 🤎</p>
+</div>
+
+<script>
+  /* ---- floating hearts ---- */
+  const emojis = ['💗','🤎','🥰','💕','🌸','🧸','💞'];
+  function spawnHeart(){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.fontSize = (16 + Math.random()*22) + 'px';
+    h.style.animationDuration = (6 + Math.random()*6) + 's';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(), 13000);
+  }
+  setInterval(spawnHeart, 600);
+  for(let i=0;i<8;i++) setTimeout(spawnHeart, i*200);
+
+  /* ---- runaway "No" button ---- */
+  function runAway(){
+    const btn = document.getElementById('noBtn');
+    const maxX = Math.min(window.innerWidth - 160, 280);
+    const x = (Math.random()*2-1) * maxX;
+    const y = (Math.random()*2-1) * 120;
+    btn.style.transform = `translate(${x}px, ${y}px) rotate(${(Math.random()*30-15)}deg)`;
+    const teases = ['No 😤','catch me 🙈','nope 🏃','too slow 😝','try again 💨','aww c\'mon 🥺'];
+    btn.textContent = teases[Math.floor(Math.random()*teases.length)];
+  }
+
+  /* ---- forgive! ---- */
+  function forgive(){
+    document.getElementById('btns').style.display = 'none';
+    document.getElementById('final').style.display = 'block';
+    /* celebration burst */
+    for(let i=0;i<40;i++) setTimeout(spawnHeart, i*40);
+    document.getElementById('final').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  /* ---- gentle background music (soft chime loop via WebAudio, no file needed) ---- */
+  let audioCtx, playing=false, loopTimer;
+  function toggleMusic(){
+    const btn = document.getElementById('musicBtn');
+    if(!playing){
+      audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+      playing = true;
+      btn.textContent = '🔇 pause music';
+      playLoop();
+    } else {
+      playing = false;
+      btn.textContent = '🎵 play music';
+      clearTimeout(loopTimer);
+    }
+  }
+  function note(freq, time, dur){
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0, time);
+    g.gain.linearRampToValueAtTime(0.18, time+0.05);
+    g.gain.exponentialRampToValueAtTime(0.001, time+dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(time); o.stop(time+dur);
+  }
+  function playLoop(){
+    if(!playing) return;
+    const melody = [523.25,587.33,659.25,587.33,523.25,659.25,783.99,659.25];
+    const t0 = audioCtx.currentTime;
+    melody.forEach((f,i)=> note(f, t0 + i*0.45, 0.5));
+    loopTimer = setTimeout(playLoop, melody.length*450 + 400);
+  }
+</script>
+</body>
+</html>
